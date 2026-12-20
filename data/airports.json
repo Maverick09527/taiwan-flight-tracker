@@ -1,0 +1,942 @@
+{
+  "TPE": {
+    "iata": "TPE",
+    "icao": "RCTP",
+    "name": "桃園國際機場",
+    "city": "台北 / 桃園",
+    "country": "台灣",
+    "lat": 25.0797,
+    "lon": 121.2342,
+    "isTaiwanHub": true
+  },
+  "KHH": {
+    "iata": "KHH",
+    "icao": "RCKH",
+    "name": "高雄小港國際機場",
+    "city": "高雄",
+    "country": "台灣",
+    "lat": 22.5771,
+    "lon": 120.35,
+    "isTaiwanHub": true
+  },
+  "NRT": {
+    "iata": "NRT",
+    "name": "東京成田國際機場",
+    "city": "東京",
+    "country": "日本",
+    "lat": 35.772,
+    "lon": 140.3929
+  },
+  "HND": {
+    "iata": "HND",
+    "name": "東京羽田機場",
+    "city": "東京",
+    "country": "日本",
+    "lat": 35.5494,
+    "lon": 139.7798
+  },
+  "KIX": {
+    "iata": "KIX",
+    "name": "大阪關西國際機場",
+    "city": "大阪",
+    "country": "日本",
+    "lat": 34.4347,
+    "lon": 135.2441
+  },
+  "FUK": {
+    "iata": "FUK",
+    "name": "福岡機場",
+    "city": "福岡",
+    "country": "日本",
+    "lat": 33.5859,
+    "lon": 130.4507
+  },
+  "OKA": {
+    "iata": "OKA",
+    "name": "那霸機場",
+    "city": "沖繩",
+    "country": "日本",
+    "lat": 26.1958,
+    "lon": 127.6459
+  },
+  "CTS": {
+    "iata": "CTS",
+    "name": "新千歲機場",
+    "city": "札幌",
+    "country": "日本",
+    "lat": 42.7752,
+    "lon": 141.6923
+  },
+  "ICN": {
+    "iata": "ICN",
+    "name": "仁川國際機場",
+    "city": "首爾",
+    "country": "韓國",
+    "lat": 37.4602,
+    "lon": 126.4407
+  },
+  "PUS": {
+    "iata": "PUS",
+    "name": "金海國際機場",
+    "city": "釜山",
+    "country": "韓國",
+    "lat": 35.1796,
+    "lon": 128.9382
+  },
+  "HKG": {
+    "iata": "HKG",
+    "name": "香港國際機場",
+    "city": "香港",
+    "country": "香港",
+    "lat": 22.308,
+    "lon": 113.9185
+  },
+  "MFM": {
+    "iata": "MFM",
+    "name": "澳門國際機場",
+    "city": "澳門",
+    "country": "澳門",
+    "lat": 22.1496,
+    "lon": 113.5915
+  },
+  "SIN": {
+    "iata": "SIN",
+    "name": "樟宜國際機場",
+    "city": "新加坡",
+    "country": "新加坡",
+    "lat": 1.3644,
+    "lon": 103.9915
+  },
+  "BKK": {
+    "iata": "BKK",
+    "name": "蘇凡納布國際機場",
+    "city": "曼谷",
+    "country": "泰國",
+    "lat": 13.69,
+    "lon": 100.7501
+  },
+  "KUL": {
+    "iata": "KUL",
+    "name": "吉隆坡國際機場",
+    "city": "吉隆坡",
+    "country": "馬來西亞",
+    "lat": 2.7456,
+    "lon": 101.7072
+  },
+  "SGN": {
+    "iata": "SGN",
+    "name": "新山一國際機場",
+    "city": "胡志明市",
+    "country": "越南",
+    "lat": 10.8188,
+    "lon": 106.6519
+  },
+  "HAN": {
+    "iata": "HAN",
+    "name": "內排國際機場",
+    "city": "河內",
+    "country": "越南",
+    "lat": 21.2212,
+    "lon": 105.8072
+  },
+  "MNL": {
+    "iata": "MNL",
+    "name": "尼諾伊·阿基諾國際機場",
+    "city": "馬尼拉",
+    "country": "菲律賓",
+    "lat": 14.5086,
+    "lon": 121.0194
+  },
+  "PVG": {
+    "iata": "PVG",
+    "name": "上海浦東國際機場",
+    "city": "上海",
+    "country": "中國",
+    "lat": 31.1443,
+    "lon": 121.8083
+  },
+  "LAX": {
+    "iata": "LAX",
+    "name": "洛杉磯國際機場",
+    "city": "洛杉磯",
+    "country": "美國",
+    "lat": 33.9416,
+    "lon": -118.4085
+  },
+  "SFO": {
+    "iata": "SFO",
+    "name": "舊金山國際機場",
+    "city": "舊金山",
+    "country": "美國",
+    "lat": 37.6213,
+    "lon": -122.379
+  },
+  "YVR": {
+    "iata": "YVR",
+    "name": "溫哥華國際機場",
+    "city": "溫哥華",
+    "country": "加拿大",
+    "lat": 49.1967,
+    "lon": -123.1815
+  },
+  "FRA": {
+    "iata": "FRA",
+    "name": "法蘭克福國際機場",
+    "city": "法蘭克福",
+    "country": "德國",
+    "lat": 50.0379,
+    "lon": 8.5622
+  },
+  "SYD": {
+    "iata": "SYD",
+    "name": "雪梨金斯福德·史密斯機場",
+    "city": "雪梨",
+    "country": "澳洲",
+    "lat": -33.9399,
+    "lon": 151.1753
+  },
+  "CJU": {
+    "iata": "CJU",
+    "name": "濟州國際機場",
+    "city": "濟州島",
+    "country": "韓國",
+    "lat": 33.5113,
+    "lon": 126.493
+  },
+  "NGO": {
+    "iata": "NGO",
+    "name": "中部國際機場",
+    "city": "名古屋",
+    "country": "日本",
+    "lat": 34.8584,
+    "lon": 136.8054
+  },
+  "SDJ": {
+    "iata": "SDJ",
+    "name": "仙台機場",
+    "city": "仙台",
+    "country": "日本",
+    "lat": 38.1397,
+    "lon": 140.9169
+  },
+  "KMQ": {
+    "iata": "KMQ",
+    "name": "小松機場",
+    "city": "小松",
+    "country": "日本",
+    "lat": 36.3946,
+    "lon": 136.4065
+  },
+  "CNX": {
+    "iata": "CNX",
+    "name": "清邁國際機場",
+    "city": "清邁",
+    "country": "泰國",
+    "lat": 18.7668,
+    "lon": 98.9626
+  },
+  "DAD": {
+    "iata": "DAD",
+    "name": "峴港國際機場",
+    "city": "峴港",
+    "country": "越南",
+    "lat": 16.0439,
+    "lon": 108.1994
+  },
+  "PQC": {
+    "iata": "PQC",
+    "name": "富國國際機場",
+    "city": "富國島",
+    "country": "越南",
+    "lat": 10.1698,
+    "lon": 103.9931
+  },
+  "DPS": {
+    "iata": "DPS",
+    "name": "伍拉·賴國際機場",
+    "city": "峇里島",
+    "country": "印尼",
+    "lat": -8.7482,
+    "lon": 115.1672
+  },
+  "CGK": {
+    "iata": "CGK",
+    "name": "蘇加諾-哈達國際機場",
+    "city": "雅加達",
+    "country": "印尼",
+    "lat": -6.1256,
+    "lon": 106.6558
+  },
+  "CEB": {
+    "iata": "CEB",
+    "name": "麥克坦-宿霧國際機場",
+    "city": "宿霧",
+    "country": "菲律賓",
+    "lat": 10.3075,
+    "lon": 123.9794
+  },
+  "PEK": {
+    "iata": "PEK",
+    "name": "北京首都國際機場",
+    "city": "北京",
+    "country": "中國",
+    "lat": 40.0799,
+    "lon": 116.6031
+  },
+  "CAN": {
+    "iata": "CAN",
+    "name": "廣州白雲國際機場",
+    "city": "廣州",
+    "country": "中國",
+    "lat": 23.3924,
+    "lon": 113.2988
+  },
+  "SZX": {
+    "iata": "SZX",
+    "name": "深圳寶安國際機場",
+    "city": "深圳",
+    "country": "中國",
+    "lat": 22.6393,
+    "lon": 113.8107
+  },
+  "XMN": {
+    "iata": "XMN",
+    "name": "廈門高崎國際機場",
+    "city": "廈門",
+    "country": "中國",
+    "lat": 24.544,
+    "lon": 118.1277
+  },
+  "CTU": {
+    "iata": "CTU",
+    "name": "成都雙流國際機場",
+    "city": "成都",
+    "country": "中國",
+    "lat": 30.5785,
+    "lon": 103.9471
+  },
+  "DXB": {
+    "iata": "DXB",
+    "name": "杜拜國際機場",
+    "city": "杜拜",
+    "country": "阿聯酋",
+    "lat": 25.2532,
+    "lon": 55.3657
+  },
+  "AMS": {
+    "iata": "AMS",
+    "name": "史基浦機場",
+    "city": "阿姆斯特丹",
+    "country": "荷蘭",
+    "lat": 52.3105,
+    "lon": 4.7683
+  },
+  "CDG": {
+    "iata": "CDG",
+    "name": "戴高樂機場",
+    "city": "巴黎",
+    "country": "法國",
+    "lat": 49.0097,
+    "lon": 2.5479
+  },
+  "LHR": {
+    "iata": "LHR",
+    "name": "希斯洛機場",
+    "city": "倫敦",
+    "country": "英國",
+    "lat": 51.47,
+    "lon": -0.4543
+  },
+  "SEA": {
+    "iata": "SEA",
+    "name": "西雅圖-塔科馬國際機場",
+    "city": "西雅圖",
+    "country": "美國",
+    "lat": 47.4502,
+    "lon": -122.3088
+  },
+  "JFK": {
+    "iata": "JFK",
+    "name": "甘迺迪國際機場",
+    "city": "紐約",
+    "country": "美國",
+    "lat": 40.6413,
+    "lon": -73.7781
+  },
+  "ONT": {
+    "iata": "ONT",
+    "name": "安大略國際機場",
+    "city": "安大略",
+    "country": "美國",
+    "lat": 34.056,
+    "lon": -117.6012
+  },
+  "BNE": {
+    "iata": "BNE",
+    "name": "布里斯本機場",
+    "city": "布里斯本",
+    "country": "澳洲",
+    "lat": -27.3842,
+    "lon": 153.1175
+  },
+  "MEL": {
+    "iata": "MEL",
+    "name": "墨爾本機場",
+    "city": "墨爾本",
+    "country": "澳洲",
+    "lat": -37.669,
+    "lon": 144.841
+  },
+  "AKL": {
+    "iata": "AKL",
+    "name": "奧克蘭機場",
+    "city": "奧克蘭",
+    "country": "紐西蘭",
+    "lat": -37.0082,
+    "lon": 174.785
+  },
+  "ANC": {
+    "iata": "ANC",
+    "name": "Ted Stevens Anchorage International Airport",
+    "city": "Anchorage",
+    "country": "United States",
+    "lat": 61.1744,
+    "lon": -149.996
+  },
+  "AOJ": {
+    "iata": "AOJ",
+    "name": "Aomori Airport",
+    "city": "Aomori",
+    "country": "Japan",
+    "lat": 40.7347,
+    "lon": 140.691
+  },
+  "ASB": {
+    "iata": "ASB",
+    "name": "Ashgabat International Airport",
+    "city": "Ashkhabad",
+    "country": "Turkmenistan",
+    "lat": 37.9868,
+    "lon": 58.361
+  },
+  "AUH": {
+    "iata": "AUH",
+    "name": "Abu Dhabi International Airport",
+    "city": "Abu Dhabi",
+    "country": "United Arab Emirates",
+    "lat": 24.433,
+    "lon": 54.6511
+  },
+  "AXT": {
+    "iata": "AXT",
+    "name": "Akita Airport",
+    "city": "Akita",
+    "country": "Japan",
+    "lat": 39.6156,
+    "lon": 140.219
+  },
+  "BKI": {
+    "iata": "BKI",
+    "name": "Kota Kinabalu International Airport",
+    "city": "Kota Kinabalu",
+    "country": "Malaysia",
+    "lat": 5.9372,
+    "lon": 116.051
+  },
+  "BWN": {
+    "iata": "BWN",
+    "name": "Brunei International Airport",
+    "city": "Bandar Seri Begawan",
+    "country": "Brunei",
+    "lat": 4.9442,
+    "lon": 114.928
+  },
+  "CGO": {
+    "iata": "CGO",
+    "name": "Zhengzhou Xinzheng International Airport",
+    "city": "Zhengzhou",
+    "country": "China",
+    "lat": 34.5197,
+    "lon": 113.841
+  },
+  "CJJ": {
+    "iata": "CJJ",
+    "name": "Cheongju International Airport/Cheongju Air Base (K-59/G-513)",
+    "city": "Chongju",
+    "country": "South Korea",
+    "lat": 36.717,
+    "lon": 127.4987
+  },
+  "CKG": {
+    "iata": "CKG",
+    "name": "Chongqing Jiangbei International Airport",
+    "city": "Chongqing",
+    "country": "China",
+    "lat": 29.7192,
+    "lon": 106.642
+  },
+  "CMJ": {
+    "iata": "CMJ",
+    "name": "Chi Mei Airport",
+    "city": "Cimei",
+    "country": "Taiwan",
+    "lat": 23.2131,
+    "lon": 119.418
+  },
+  "CRK": {
+    "iata": "CRK",
+    "name": "Diosdado Macapagal International Airport",
+    "city": "Angeles City",
+    "country": "Philippines",
+    "lat": 15.186,
+    "lon": 120.56
+  },
+  "CXR": {
+    "iata": "CXR",
+    "name": "Cam Ranh Airport",
+    "city": "Nha Trang",
+    "country": "Vietnam",
+    "lat": 11.9982,
+    "lon": 109.219
+  },
+  "DEL": {
+    "iata": "DEL",
+    "name": "Indira Gandhi International Airport",
+    "city": "Delhi",
+    "country": "India",
+    "lat": 28.5665,
+    "lon": 77.1031
+  },
+  "DFW": {
+    "iata": "DFW",
+    "name": "Dallas Fort Worth International Airport",
+    "city": "Dallas-Fort Worth",
+    "country": "United States",
+    "lat": 32.8968,
+    "lon": -97.038
+  },
+  "DMK": {
+    "iata": "DMK",
+    "name": "Don Mueang International Airport",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "lat": 13.9126,
+    "lon": 100.607
+  },
+  "DWC": {
+    "iata": "DWC",
+    "name": "Al Maktoum International Airport",
+    "city": "Dubai",
+    "country": "United Arab Emirates",
+    "lat": 24.8964,
+    "lon": 55.1614
+  },
+  "FCO": {
+    "iata": "FCO",
+    "name": "Leonardo da Vinci–Fiumicino Airport",
+    "city": "Rome",
+    "country": "Italy",
+    "lat": 41.8003,
+    "lon": 12.2389
+  },
+  "FOC": {
+    "iata": "FOC",
+    "name": "Fuzhou Changle International Airport",
+    "city": "Fuzhou",
+    "country": "China",
+    "lat": 25.9351,
+    "lon": 119.663
+  },
+  "GMP": {
+    "iata": "GMP",
+    "name": "Gimpo International Airport",
+    "city": "Seoul",
+    "country": "South Korea",
+    "lat": 37.5583,
+    "lon": 126.791
+  },
+  "GUM": {
+    "iata": "GUM",
+    "name": "Antonio B. Won Pat International Airport",
+    "city": "Agana",
+    "country": "Guam",
+    "lat": 13.4834,
+    "lon": 144.796
+  },
+  "GYD": {
+    "iata": "GYD",
+    "name": "Heydar Aliyev International Airport",
+    "city": "Baku",
+    "country": "Azerbaijan",
+    "lat": 40.4675,
+    "lon": 50.0467
+  },
+  "HGH": {
+    "iata": "HGH",
+    "name": "Hangzhou Xiaoshan International Airport",
+    "city": "Hangzhou",
+    "country": "China",
+    "lat": 30.2295,
+    "lon": 120.434
+  },
+  "HIJ": {
+    "iata": "HIJ",
+    "name": "Hiroshima Airport",
+    "city": "Hiroshima",
+    "country": "Japan",
+    "lat": 34.4361,
+    "lon": 132.919
+  },
+  "HKD": {
+    "iata": "HKD",
+    "name": "Hakodate Airport",
+    "city": "Hakodate",
+    "country": "Japan",
+    "lat": 41.77,
+    "lon": 140.822
+  },
+  "HNA": {
+    "iata": "HNA",
+    "name": "Hanamaki Airport",
+    "city": "Hanamaki",
+    "country": "Japan",
+    "lat": 39.4286,
+    "lon": 141.135
+  },
+  "HSG": {
+    "iata": "HSG",
+    "name": "Saga Airport",
+    "city": "Saga",
+    "country": "Japan",
+    "lat": 33.1497,
+    "lon": 130.302
+  },
+  "IAD": {
+    "iata": "IAD",
+    "name": "Washington Dulles International Airport",
+    "city": "Washington",
+    "country": "United States",
+    "lat": 38.9445,
+    "lon": -77.4558
+  },
+  "IAH": {
+    "iata": "IAH",
+    "name": "George Bush Intercontinental Houston Airport",
+    "city": "Houston",
+    "country": "United States",
+    "lat": 29.9844,
+    "lon": -95.3414
+  },
+  "ISG": {
+    "iata": "ISG",
+    "name": "New Ishigaki Airport",
+    "city": "Ishigaki",
+    "country": "Japan",
+    "lat": 24.3964,
+    "lon": 124.245
+  },
+  "IST": {
+    "iata": "IST",
+    "name": "Istanbul Airport",
+    "city": "Istanbul",
+    "country": "Turkey",
+    "lat": 41.2753,
+    "lon": 28.7519
+  },
+  "KCZ": {
+    "iata": "KCZ",
+    "name": "Kōchi Ryōma Airport",
+    "city": "Kochi",
+    "country": "Japan",
+    "lat": 33.5461,
+    "lon": 133.669
+  },
+  "KIJ": {
+    "iata": "KIJ",
+    "name": "Niigata Airport",
+    "city": "Niigata",
+    "country": "Japan",
+    "lat": 37.9559,
+    "lon": 139.121
+  },
+  "KKJ": {
+    "iata": "KKJ",
+    "name": "Kitakyūshū Airport",
+    "city": "Kitakyushu",
+    "country": "Japan",
+    "lat": 33.8459,
+    "lon": 131.035
+  },
+  "KMI": {
+    "iata": "KMI",
+    "name": "Miyazaki Airport",
+    "city": "Miyazaki",
+    "country": "Japan",
+    "lat": 31.8772,
+    "lon": 131.449
+  },
+  "KMJ": {
+    "iata": "KMJ",
+    "name": "Kumamoto Airport",
+    "city": "Kumamoto",
+    "country": "Japan",
+    "lat": 32.8373,
+    "lon": 130.855
+  },
+  "KNH": {
+    "iata": "KNH",
+    "name": "Kinmen Airport",
+    "city": "Kinmen",
+    "country": "Taiwan",
+    "lat": 24.4279,
+    "lon": 118.359
+  },
+  "KOJ": {
+    "iata": "KOJ",
+    "name": "Kagoshima Airport",
+    "city": "Kagoshima",
+    "country": "Japan",
+    "lat": 31.8034,
+    "lon": 130.719
+  },
+  "KTI": {
+    "iata": "KTI",
+    "name": "Kratie Airport",
+    "city": "Kratie",
+    "country": "Cambodia",
+    "lat": 12.488,
+    "lon": 106.055
+  },
+  "KUH": {
+    "iata": "KUH",
+    "name": "Kushiro Airport",
+    "city": "Kushiro",
+    "country": "Japan",
+    "lat": 43.041,
+    "lon": 144.193
+  },
+  "LEJ": {
+    "iata": "LEJ",
+    "name": "Leipzig/Halle Airport",
+    "city": "Leipzig",
+    "country": "Germany",
+    "lat": 51.4239,
+    "lon": 12.2364
+  },
+  "LUX": {
+    "iata": "LUX",
+    "name": "Luxembourg-Findel International Airport",
+    "city": "Luxemburg",
+    "country": "Luxembourg",
+    "lat": 49.6233,
+    "lon": 6.2044
+  },
+  "MUC": {
+    "iata": "MUC",
+    "name": "Munich Airport",
+    "city": "Munich",
+    "country": "Germany",
+    "lat": 48.3538,
+    "lon": 11.7861
+  },
+  "MXP": {
+    "iata": "MXP",
+    "name": "Malpensa International Airport",
+    "city": "Milano",
+    "country": "Italy",
+    "lat": 45.6306,
+    "lon": 8.7281
+  },
+  "MYJ": {
+    "iata": "MYJ",
+    "name": "Matsuyama Airport",
+    "city": "Matsuyama",
+    "country": "Japan",
+    "lat": 33.8272,
+    "lon": 132.7
+  },
+  "MZG": {
+    "iata": "MZG",
+    "name": "Makung Airport",
+    "city": "Makung",
+    "country": "Taiwan",
+    "lat": 23.5687,
+    "lon": 119.628
+  },
+  "NGB": {
+    "iata": "NGB",
+    "name": "Ningbo Lishe International Airport",
+    "city": "Ninbo",
+    "country": "China",
+    "lat": 29.8267,
+    "lon": 121.462
+  },
+  "NKG": {
+    "iata": "NKG",
+    "name": "Nanjing Lukou Airport",
+    "city": "Nanjing",
+    "country": "China",
+    "lat": 31.742,
+    "lon": 118.862
+  },
+  "OIT": {
+    "iata": "OIT",
+    "name": "Oita Airport",
+    "city": "Oita",
+    "country": "Japan",
+    "lat": 33.4794,
+    "lon": 131.737
+  },
+  "OKJ": {
+    "iata": "OKJ",
+    "name": "Okayama Airport",
+    "city": "Okayama",
+    "country": "Japan",
+    "lat": 34.7569,
+    "lon": 133.855
+  },
+  "ORD": {
+    "iata": "ORD",
+    "name": "Chicago O'Hare International Airport",
+    "city": "Chicago",
+    "country": "United States",
+    "lat": 41.9786,
+    "lon": -87.9048
+  },
+  "PEN": {
+    "iata": "PEN",
+    "name": "Penang International Airport",
+    "city": "Penang",
+    "country": "Malaysia",
+    "lat": 5.2971,
+    "lon": 100.277
+  },
+  "PHX": {
+    "iata": "PHX",
+    "name": "Phoenix Sky Harbor International Airport",
+    "city": "Phoenix",
+    "country": "United States",
+    "lat": 33.4343,
+    "lon": -112.012
+  },
+  "PRG": {
+    "iata": "PRG",
+    "name": "Václav Havel Airport Prague",
+    "city": "Prague",
+    "country": "Czech Republic",
+    "lat": 50.1008,
+    "lon": 14.26
+  },
+  "ROR": {
+    "iata": "ROR",
+    "name": "Babelthuap Airport",
+    "city": "Babelthuap",
+    "country": "Palau",
+    "lat": 7.3673,
+    "lon": 134.5442
+  },
+  "SHI": {
+    "iata": "SHI",
+    "name": "Shimojishima Airport",
+    "city": "Shimojishima",
+    "country": "Japan",
+    "lat": 24.8267,
+    "lon": 125.145
+  },
+  "TAE": {
+    "iata": "TAE",
+    "name": "Daegu Airport",
+    "city": "Taegu",
+    "country": "South Korea",
+    "lat": 35.8969,
+    "lon": 128.6553
+  },
+  "TAK": {
+    "iata": "TAK",
+    "name": "Takamatsu Airport",
+    "city": "Takamatsu",
+    "country": "Japan",
+    "lat": 34.2142,
+    "lon": 134.016
+  },
+  "TAO": {
+    "iata": "TAO",
+    "name": "Liuting Airport",
+    "city": "Qingdao",
+    "country": "China",
+    "lat": 36.2661,
+    "lon": 120.374
+  },
+  "TOY": {
+    "iata": "TOY",
+    "name": "Toyama Airport",
+    "city": "Toyama",
+    "country": "Japan",
+    "lat": 36.6483,
+    "lon": 137.188
+  },
+  "UKB": {
+    "iata": "UKB",
+    "name": "Kobe Airport",
+    "city": "Kobe",
+    "country": "Japan",
+    "lat": 34.6328,
+    "lon": 135.224
+  },
+  "VIE": {
+    "iata": "VIE",
+    "name": "Vienna International Airport",
+    "city": "Vienna",
+    "country": "Austria",
+    "lat": 48.1103,
+    "lon": 16.5697
+  },
+  "WUH": {
+    "iata": "WUH",
+    "name": "Wuhan Tianhe International Airport",
+    "city": "Wuhan",
+    "country": "China",
+    "lat": 30.7838,
+    "lon": 114.208
+  },
+  "YGJ": {
+    "iata": "YGJ",
+    "name": "Miho Yonago Airport",
+    "city": "Miho",
+    "country": "Japan",
+    "lat": 35.4922,
+    "lon": 133.236
+  },
+  "YYZ": {
+    "iata": "YYZ",
+    "name": "Lester B. Pearson International Airport",
+    "city": "Toronto",
+    "country": "Canada",
+    "lat": 43.6772,
+    "lon": -79.6306
+  },
+  "FKS": {
+    "iata": "FKS",
+    "name": "Fukushima Airport",
+    "city": "Fukushima",
+    "country": "Japan",
+    "lat": 37.2274,
+    "lon": 140.431
+  },
+  "HUN": {
+    "iata": "HUN",
+    "name": "Hualien Airport",
+    "city": "Hualien",
+    "country": "Taiwan",
+    "lat": 24.0231,
+    "lon": 121.618
+  },
+  "TLS": {
+    "iata": "TLS",
+    "name": "Toulouse-Blagnac Airport",
+    "city": "Toulouse",
+    "country": "France",
+    "lat": 43.6291,
+    "lon": 1.3638
+  }
+}
