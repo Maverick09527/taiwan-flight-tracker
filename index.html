@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣航班追蹤 | Taiwan Flight Tracker</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 左側航班登機證面板 -->
+    <aside id="sidebar" class="sidebar is-collapsed" aria-label="航班資訊面板">
+      <div class="sidebar-header">
+        <div class="airport-title-row">
+          <div>
+            <span id="airport-iata" class="airport-badge">TPE</span>
+            <h1 id="airport-name">請點擊地圖上的機場圖標</h1>
+            <p id="airport-subtitle" class="airport-subtitle">
+              選擇桃園國際機場或高雄小港機場，查看未來 2 小時航班
+            </p>
+          </div>
+          <button id="close-sidebar-btn" class="icon-btn" title="關閉面板並回到台灣視角" aria-label="關閉面板">
+            ✕
+          </button>
+        </div>
+
+        <div class="time-window-bar">
+          <span class="live-dot"></span>
+          <span>查詢區間：</span>
+          <strong id="time-window-label">--:-- ~ --:--</strong>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button
+            id="tab-departures"
+            class="tab-btn active"
+            role="tab"
+            aria-selected="true"
+            data-direction="departures"
+          >
+            🛫 出發 Departures <span id="count-departures" class="tab-count">0</span>
+          </button>
+          <button
+            id="tab-arrivals"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-direction="arrivals"
+          >
+            🛬 抵達 Arrivals <span id="count-arrivals" class="tab-count">0</span>
+          </button>
+        </div>
+
+        <div class="search-filter-bar">
+          <select id="airline-filter" class="airline-select" aria-label="篩選航空公司">
+            <option value="ALL">全部航空</option>
+          </select>
+          <div class="search-input-wrap">
+            <input
+              id="search-input"
+              class="search-input"
+              type="text"
+              placeholder="搜尋航班 / 機場 (如 JX800、NRT、東京)"
+              autocomplete="off"
+              aria-label="搜尋航班或機場"
+            />
+            <button id="clear-search-btn" class="clear-search-btn hidden" type="button" title="清除搜尋">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-options-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="aircraft-only-toggle" />
+            <span>僅顯示有提供機型（過濾共掛班號）</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="route-banner" class="route-banner hidden">
+        <span id="route-banner-text">已顯示航線</span>
+        <button id="reset-view-btn" class="reset-view-btn">回到台灣視角</button>
+      </div>
+
+      <div id="flight-list" class="flight-list">
+        <div class="empty-state">
+          <p>點擊右側地圖上的 <strong>桃園 (TPE)</strong> 或 <strong>小港 (KHH)</strong> 機場圖標即可查看航班。</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 地圖主區域 -->
+    <main class="map-container">
+      <div id="map"></div>
+
+      <!-- 頂部浮動資訊列 -->
+      <div class="map-overlay-top">
+        <div class="brand-pill">
+          <span class="brand-icon">✈</span>
+          <span>台灣即時航班時刻追蹤</span>
+        </div>
+        <div id="data-source-pill" class="source-pill" title="航班資料來源">
+          <span class="source-dot"></span>
+          <span id="data-source-text">資料載入中</span>
+        </div>
+        <button id="live-track-toggle" class="toggle-pill" title="開啟後，點選航班會查詢 OpenSky 即時高度與速度">
+          <span class="toggle-dot"></span>
+          <span id="live-track-label">即時追蹤：開</span>
+        </button>
+        <div class="quick-select-pills">
+          <button class="quick-airport-btn" data-airport="TPE">桃園 TPE</button>
+          <button class="quick-airport-btn" data-airport="KHH">小港 KHH</button>
+        </div>
+        <div class="clock-pill">
+          <span>現在時間</span>
+          <strong id="live-clock">--:--:--</strong>
+        </div>
+      </div>
+
+      <!-- 單一航班即時遙測面板（可選開啟） -->
+      <div id="telemetry-card" class="telemetry-card hidden" aria-live="polite">
+        <div class="telemetry-header">
+          <div>
+            <span class="telemetry-badge">LIVE ADS-B</span>
+            <strong id="telemetry-title">--</strong>
+          </div>
+          <span id="telemetry-status" class="telemetry-status">查詢中...</span>
+        </div>
+        <div id="telemetry-body" class="telemetry-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

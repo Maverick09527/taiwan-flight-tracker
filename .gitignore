@@ -1,0 +1,5 @@
+.env
+__pycache__/
+*.pyc
+data/openflights_airports.dat
+data/tdx_cache.json

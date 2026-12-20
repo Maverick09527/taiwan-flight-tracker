@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: taiwan-flight-tracker
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python3 server.py
+    envVars:
+      - key: TDX_CLIENT_ID
+        sync: false
+      - key: TDX_CLIENT_SECRET
+        sync: false
