@@ -1,0 +1,1048 @@
+:root {
+  /* Flightradar24 風格：深炭灰面板 + 航空金黃強調色 + 無螢光純淨邊框 */
+  --bg-dark: #14171a;
+  --panel-bg: #1e2328;
+  --surface-bg: #262c33;
+  --surface-hover: #303740;
+  --border-color: #343b44;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --fr-yellow: #f5b400;
+  --fr-yellow-hover: #e0a400;
+  --fr-orange: #e67e22;
+  --emerald: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+/* ========================
+   左側面板（Flightradar24 深炭灰風格）
+   ======================== */
+.sidebar {
+  width: 460px;
+  min-width: 460px;
+  height: 100%;
+  background: var(--panel-bg);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transition: margin-left 0.25s ease, opacity 0.2s ease;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.28);
+}
+
+.sidebar.is-collapsed {
+  margin-left: -460px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--panel-bg);
+}
+
+.airport-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.airport-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #14171a;
+  background: var(--fr-yellow);
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.sidebar-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.airport-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.icon-btn {
+  background: var(--surface-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.time-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 8px 12px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.time-window-bar strong {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--fr-yellow);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tab-btn {
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  background: var(--fr-yellow);
+  border-color: var(--fr-yellow);
+  color: #14171a;
+}
+
+.tab-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  color: inherit;
+}
+
+/* 航空篩選與航班搜尋列 */
+.search-filter-bar {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.airline-select,
+.search-input {
+  width: 100%;
+  height: 36px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 0 10px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.airline-select:focus,
+.search-input:focus {
+  border-color: var(--fr-yellow);
+}
+
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  padding-right: 28px;
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clear-search-btn:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.clear-search-btn.hidden {
+  display: none;
+}
+
+.clear-filter-btn {
+  margin-top: 12px;
+  background: var(--surface-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-filter-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--fr-yellow);
+}
+
+.filter-options-row {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label:hover {
+  color: var(--text-primary);
+}
+
+.checkbox-label input[type='checkbox'] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--fr-yellow);
+  cursor: pointer;
+}
+
+/* 航線提示橫幅 */
+.route-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #2b2617;
+  border-bottom: 1px solid #4d4018;
+  font-size: 13px;
+  color: #fde68a;
+}
+
+.route-banner.hidden {
+  display: none;
+}
+
+.reset-view-btn {
+  background: var(--fr-yellow);
+  color: #14171a;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.reset-view-btn:hover {
+  background: var(--fr-yellow-hover);
+}
+
+/* ========================
+   登機證清單（支援獨立垂直捲動）
+   ======================== */
+.flight-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  scroll-behavior: smooth;
+}
+
+.flight-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.flight-list::-webkit-scrollbar-thumb {
+  background: #3f4752;
+  border-radius: 3px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+}
+
+/* 擬真紙質登機證卡片（無螢光外框） */
+.boarding-pass {
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f5ef 100%);
+  color: #14171a;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.boarding-pass:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36);
+}
+
+.boarding-pass.is-selected {
+  border: 2px solid var(--fr-yellow);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+
+/* 航空公司主題色帶 */
+.bp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  color: #ffffff;
+  background: #232a32;
+}
+
+.boarding-pass[data-airline-theme="ci"] .bp-header {
+  background: #8c1d58;
+}
+
+.boarding-pass[data-airline-theme="br"] .bp-header {
+  background: #006644;
+}
+
+.boarding-pass[data-airline-theme="jx"] .bp-header {
+  background: #332920;
+  border-bottom: 2px solid #c9a227;
+}
+
+.boarding-pass[data-airline-theme="it"] .bp-header {
+  background: #d9530f;
+}
+
+.boarding-pass[data-airline-theme="cx"] .bp-header {
+  background: #005d5c;
+}
+
+.bp-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bp-pass-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  opacity: 0.78;
+  text-transform: uppercase;
+}
+
+.bp-airline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bp-flight-no {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.bp-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.bp-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.bp-countdown {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #f8fafc;
+}
+
+.bp-countdown.is-soon {
+  background: var(--fr-yellow);
+  color: #14171a;
+}
+
+.bp-paper-area {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f5ef 100%);
+}
+
+.boarding-pass.has-aircraft-bg .bp-paper-area::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--aircraft-bg);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.45;
+  filter: saturate(85%) contrast(105%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.boarding-pass.has-aircraft-bg .bp-paper-area::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(247, 245, 239, 0.56) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.boarding-pass.has-aircraft-bg .bp-iata,
+.boarding-pass.has-aircraft-bg .bp-city,
+.boarding-pass.has-aircraft-bg .bp-meta-value {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.bp-body,
+.bp-divider,
+.bp-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.bp-body {
+  padding: 18px 20px 14px;
+}
+
+.bp-route {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.bp-airport {
+  display: flex;
+  flex-direction: column;
+}
+
+.bp-airport.dest {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.bp-iata {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: #14171a;
+}
+
+.bp-city {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+  margin-top: 4px;
+}
+
+.bp-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 78px;
+}
+
+.bp-plane-line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 5px;
+  color: #374151;
+  font-size: 14px;
+}
+
+.bp-plane-line::before,
+.bp-plane-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  border-top: 1.5px dashed #9ca3af;
+}
+
+.bp-duration-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+  background: #e5e7eb;
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+
+/* 登機證撕裂虛線與半圓打孔缺口 */
+.bp-divider {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.bp-divider::after {
+  content: '';
+  width: 100%;
+  margin: 0 12px;
+  border-top: 1.5px dashed #cbd5e1;
+}
+
+.bp-notch-left,
+.bp-notch-right {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--panel-bg);
+  top: 0;
+  z-index: 2;
+}
+
+.bp-notch-left {
+  left: -9px;
+}
+
+.bp-notch-right {
+  right: -9px;
+}
+
+/* 登機證存根聯 */
+.bp-footer {
+  padding: 10px 20px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  background: rgba(241, 240, 234, 0.72);
+}
+
+.bp-meta-group {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px 18px;
+}
+
+.bp-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bp-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+.bp-meta-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #14171a;
+}
+
+.bp-stub-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.bp-selected-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #14171a;
+  background: var(--fr-yellow);
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: none;
+}
+
+.boarding-pass.is-selected .bp-selected-tag {
+  display: inline-block;
+}
+
+.bp-barcode {
+  width: 68px;
+  height: 24px;
+  opacity: 0.85;
+  background: repeating-linear-gradient(
+    90deg,
+    #14171a 0px,
+    #14171a 2px,
+    transparent 2px,
+    transparent 4px,
+    #14171a 4px,
+    #14171a 5px,
+    transparent 5px,
+    transparent 7px,
+    #14171a 7px,
+    #14171a 10px,
+    transparent 10px,
+    transparent 12px
+  );
+  flex-shrink: 0;
+}
+
+/* ========================
+   地圖與頂部控制列（Flightradar24 風格）
+   ======================== */
+.map-container {
+  flex: 1;
+  position: relative;
+  height: 100%;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  background: #dce3ea;
+}
+
+/* 類似 Flightradar24 的清爽低飽和度地理底圖 */
+.leaflet-tile-pane {
+  filter: saturate(65%) contrast(96%) brightness(98%);
+}
+
+.map-overlay-top {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  left: 14px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  z-index: 900;
+  pointer-events: none;
+  flex-wrap: wrap;
+}
+
+.brand-pill,
+.source-pill,
+.toggle-pill,
+.quick-select-pills,
+.clock-pill {
+  pointer-events: auto;
+  background: rgba(30, 35, 40, 0.94);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 7px 13px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.toggle-pill {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.toggle-pill:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+
+.toggle-pill.is-active {
+  border-color: var(--fr-yellow);
+  color: var(--text-primary);
+}
+
+.toggle-pill.is-active .toggle-dot {
+  background: var(--fr-yellow);
+}
+
+.source-pill {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.source-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+
+.source-pill.is-live {
+  color: #d1fae5;
+}
+
+.source-pill.is-live .source-dot {
+  background: var(--emerald);
+}
+
+.brand-pill {
+  margin-right: auto;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.brand-icon {
+  color: var(--fr-yellow);
+}
+
+.quick-select-pills {
+  padding: 3px;
+  gap: 3px;
+}
+
+.quick-airport-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.quick-airport-btn:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.quick-airport-btn.active {
+  background: var(--fr-yellow);
+  color: #14171a;
+}
+
+.clock-pill {
+  color: var(--text-secondary);
+}
+
+.clock-pill strong {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-primary);
+}
+
+/* Flightradar24 風格機場圖標（無螢光外框） */
+.airport-marker-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.airport-marker-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1e2328;
+  border: 2px solid var(--fr-yellow);
+  color: var(--fr-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.airport-marker-wrap:hover .airport-marker-icon,
+.airport-marker-wrap.active .airport-marker-icon {
+  transform: scale(1.12);
+  background: var(--fr-yellow);
+  color: #14171a;
+}
+
+.airport-marker-label {
+  margin-top: 4px;
+  background: #1e2328;
+  border: 1px solid #343b44;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dest-marker-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fr-yellow);
+  border: 2px solid #14171a;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.route-plane-marker {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  will-change: transform;
+}
+
+.live-aircraft-marker {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
+/* 單一航班即時遙測卡片（左下角） */
+.telemetry-card {
+  position: absolute;
+  left: 16px;
+  bottom: 20px;
+  width: 310px;
+  background: rgba(30, 35, 40, 0.96);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  z-index: 950;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.telemetry-card.hidden {
+  display: none;
+}
+
+.telemetry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--bg-dark);
+  border-bottom: 1px solid var(--border-color);
+  gap: 8px;
+}
+
+.telemetry-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--fr-yellow);
+  color: #14171a;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+.telemetry-header strong {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.telemetry-status {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.telemetry-status.is-airborne {
+  color: var(--emerald);
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.telemetry-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.telemetry-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.telemetry-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.telemetry-empty {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* RWD 響應式 */
+@media (max-width: 768px) {
+  .sidebar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    min-width: 100%;
+    height: 62vh;
+    bottom: 0;
+    top: auto;
+    border-right: none;
+    border-top: 1px solid var(--border-color);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .sidebar.is-collapsed {
+    margin-left: 0;
+    transform: translateY(105%);
+  }
+
+  .brand-pill {
+    display: none;
+  }
+}
