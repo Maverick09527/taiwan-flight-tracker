@@ -102,6 +102,7 @@ AIRLINE_NAMES = {
 _token_cache = {"access_token": None, "expires_at": 0.0}
 _tdx_flight_cache = {"data": None, "fetched_at": 0.0}
 _opensky_cache = {"states": [], "fetched_at": 0.0}
+_adsbfi_cache = {"aircraft": [], "fetched_at": 0.0}
 _opensky_track_cache = {}
 _world_airports_cache = None
 
@@ -487,14 +488,37 @@ def fetch_opensky_states() -> list:
         return _opensky_cache["states"]
 
     url = "https://opensky-network.org/api/states/all?lamin=15&lomin=110&lamax=40&lomax=142"
-    req = urllib.request.Request(url, headers={"Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=12) as resp:
+    req = urllib.request.Request(
+        url,
+        headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
 
     states = payload.get("states") or []
     _opensky_cache["states"] = states
     _opensky_cache["fetched_at"] = now
     return states
+
+
+def fetch_adsbfi_aircraft() -> list:
+    """備援 ADS-B 雷達來源（opendata.adsb.fi，雲端主機亦穩定可連）"""
+    now = time.time()
+    if _adsbfi_cache["aircraft"] and (now - _adsbfi_cache["fetched_at"] < OPENSKY_CACHE_TTL_SECONDS):
+        return _adsbfi_cache["aircraft"]
+
+    url = "https://opendata.adsb.fi/api/v2/lat/24/lon/121/dist/250"
+    req = urllib.request.Request(
+        url,
+        headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"},
+    )
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+
+    aircraft = payload.get("aircraft") or payload.get("ac") or []
+    _adsbfi_cache["aircraft"] = aircraft
+    _adsbfi_cache["fetched_at"] = now
+    return aircraft
 
 
 def fetch_opensky_track(icao24: str) -> list:
@@ -530,52 +554,106 @@ def track_flight_telemetry(flight_no: str) -> dict:
         return {"found": False, "reason": "航班編號格式不正確"}
 
     candidates = build_callsign_candidates(clean_flight)
+    opensky_err = None
     try:
         states = fetch_opensky_states()
+        for st in states:
+            callsign = (st[1] or "").strip().upper()
+            if not callsign or callsign not in candidates:
+                continue
+
+            lon = st[5]
+            lat = st[6]
+            if lat is None or lon is None:
+                continue
+
+            alt_m = st[7] if st[7] is not None else st[13]
+            vel_ms = st[9]
+            heading = st[10]
+            vrate_ms = st[11]
+            on_ground = bool(st[8])
+            track_path = fetch_opensky_track(st[0])
+
+            return {
+                "found": True,
+                "flightNo": clean_flight,
+                "callsign": callsign,
+                "icao24": st[0],
+                "lat": round(lat, 4),
+                "lon": round(lon, 4),
+                "onGround": on_ground,
+                "altitudeM": round(alt_m) if alt_m is not None else None,
+                "altitudeFt": round(alt_m * 3.28084) if alt_m is not None else None,
+                "speedKmh": round(vel_ms * 3.6) if vel_ms is not None else None,
+                "speedKts": round(vel_ms * 1.94384) if vel_ms is not None else None,
+                "heading": round(heading) if heading is not None else None,
+                "verticalRateFpm": round(vrate_ms * 196.85) if vrate_ms is not None else None,
+                "trackPath": track_path,
+                "radarSource": "opensky",
+            }
     except Exception as exc:
+        opensky_err = exc
+
+    # 若 OpenSky 在雲端主機超時/被擋，改用 adsb.fi 備援雷達
+    try:
+        adsb_list = fetch_adsbfi_aircraft()
+        for ac in adsb_list:
+            callsign = (ac.get("flight") or "").strip().upper()
+            if not callsign or callsign not in candidates:
+                continue
+
+            lat = ac.get("lat")
+            lon = ac.get("lon")
+            if lat is None or lon is None:
+                continue
+
+            alt_raw = ac.get("alt_baro")
+            on_ground = alt_raw == "ground"
+            alt_ft = int(round(float(alt_raw))) if isinstance(alt_raw, (int, float)) else None
+            alt_m = round(alt_ft * 0.3048) if alt_ft is not None else None
+
+            gs_kts = ac.get("gs")
+            speed_kts = round(float(gs_kts)) if isinstance(gs_kts, (int, float)) else None
+            speed_kmh = round(speed_kts * 1.852) if speed_kts is not None else None
+
+            track_deg = ac.get("track")
+            heading = round(float(track_deg)) if isinstance(track_deg, (int, float)) else None
+
+            baro_rate = ac.get("baro_rate")
+            vrate_fpm = round(float(baro_rate)) if isinstance(baro_rate, (int, float)) else None
+
+            return {
+                "found": True,
+                "flightNo": clean_flight,
+                "callsign": callsign,
+                "icao24": ac.get("hex"),
+                "lat": round(float(lat), 4),
+                "lon": round(float(lon), 4),
+                "onGround": on_ground,
+                "altitudeM": alt_m,
+                "altitudeFt": alt_ft,
+                "speedKmh": speed_kmh,
+                "speedKts": speed_kts,
+                "heading": heading,
+                "verticalRateFpm": vrate_fpm,
+                "trackPath": [],
+                "radarSource": "adsb.fi",
+            }
+    except Exception as adsb_exc:
+        if opensky_err:
+            return {
+                "found": False,
+                "reason": f"雷達連線失敗（OpenSky: {type(opensky_err).__name__}, adsb.fi: {type(adsb_exc).__name__}）",
+            }
         return {
             "found": False,
-            "reason": f"OpenSky 雷達連線失敗（{type(exc).__name__}）",
-        }
-
-    for st in states:
-        callsign = (st[1] or "").strip().upper()
-        if not callsign or callsign not in candidates:
-            continue
-
-        lon = st[5]
-        lat = st[6]
-        if lat is None or lon is None:
-            continue
-
-        alt_m = st[7] if st[7] is not None else st[13]
-        vel_ms = st[9]
-        heading = st[10]
-        vrate_ms = st[11]
-        on_ground = bool(st[8])
-        track_path = fetch_opensky_track(st[0])
-
-        return {
-            "found": True,
-            "flightNo": clean_flight,
-            "callsign": callsign,
-            "icao24": st[0],
-            "lat": round(lat, 4),
-            "lon": round(lon, 4),
-            "onGround": on_ground,
-            "altitudeM": round(alt_m) if alt_m is not None else None,
-            "altitudeFt": round(alt_m * 3.28084) if alt_m is not None else None,
-            "speedKmh": round(vel_ms * 3.6) if vel_ms is not None else None,
-            "speedKts": round(vel_ms * 1.94384) if vel_ms is not None else None,
-            "heading": round(heading) if heading is not None else None,
-            "verticalRateFpm": round(vrate_ms * 196.85) if vrate_ms is not None else None,
-            "trackPath": track_path,
+            "reason": f"雷達連線失敗（{type(adsb_exc).__name__}）",
         }
 
     return {
         "found": False,
         "flightNo": flight_no,
-        "reason": "班機尚未起飛，或目前不在東亞雷達覆蓋範圍內",
+        "reason": "班機尚未起飛，或目前不在台灣周邊雷達覆蓋範圍內",
     }
 
 
